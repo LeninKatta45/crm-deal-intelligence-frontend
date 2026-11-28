@@ -1,26 +1,226 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
   --color-background: var(--background);
+
+  /* Dashboard Grid Background */
+  --dashboard-grid-bg: url('/images/backgrounds/dashboard-grid-bg.png');
+
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius: var(--radius);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Sidebar Variables */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Custom Variables */
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-accent-primary: var(--accent-primary);
+  --shadow-glow: var(--shadow-glow);
 }
 
-@media (prefers-color-scheme: dark) {
+:root {
+  /* Premium Midnight Theme Base */
+  --background: #000000;
+  /* Deepest black */
+  --foreground: #FFFFFF;
+
+  /* Shadcn - Map to Premium Palette */
+  --card: #0A0A12;
+  /* Slightly lighter for cards */
+  --card-foreground: #FFFFFF;
+  --popover: #0A0A12;
+  --popover-foreground: #FFFFFF;
+  --primary: #FFFFFF;
+  /* Stark white for primary actions */
+  --primary-foreground: #000000;
+  --secondary: #1A1A24;
+  --secondary-foreground: #FFFFFF;
+  --muted: #1A1A24;
+  --muted-foreground: #888899;
+  --accent: #1A1A24;
+  --accent-foreground: #FFFFFF;
+  --destructive: #FF453A;
+  /* Apple Red */
+  --destructive-foreground: #FFFFFF;
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.1);
+  --ring: rgba(255, 255, 255, 0.2);
+  --radius: 1rem;
+  /* More rounded, Apple-like */
+
+  /* Charts */
+  --chart-1: #0A84FF;
+  /* Apple Blue */
+  --chart-2: #BF5AF2;
+  /* Apple Purple */
+  --chart-3: #FF375F;
+  /* Apple Pink */
+  --chart-4: #FFD60A;
+  /* Apple Yellow */
+  --chart-5: #30D158;
+  /* Apple Green */
+
+  /* Sidebar */
+  --sidebar: #000000;
+  --sidebar-foreground: #FFFFFF;
+  --sidebar-primary: #FFFFFF;
+  --sidebar-primary-foreground: #000000;
+  --sidebar-accent: #1A1A24;
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: rgba(255, 255, 255, 0.05);
+  --sidebar-ring: rgba(255, 255, 255, 0.2);
+
+  /* Custom Premium Variables */
+  --surface: #050510;
+  /* Deep midnight blue-black */
+  --surface-elevated: #10101A;
+  --text-primary: #FFFFFF;
+  --text-secondary: #888899;
+  --text-tertiary: #555566;
+
+  --accent-primary: #0A84FF;
+  --accent-gradient: linear-gradient(135deg, #2E2E40 0%, #1A1A24 100%);
+  /* Subtle metallic */
+  --accent-hover: #007AFF;
+
+  --success: #30D158;
+  --warning: #FFD60A;
+  --error: #FF453A;
+
+  --glow: rgba(255, 255, 255, 0.1);
+  --glass: rgba(255, 255, 255, 0.02);
+  /* fainter glass */
+
+  --shadow-glow: 0 0 60px rgba(10, 132, 255, 0.15);
+  /* Subtle blue glow */
+}
+
+/* Light Mode Override - Keeping it strict for now, but good to have fallback */
+@media (prefers-color-scheme: light) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #FFFFFF;
+    --foreground: #000000;
+    /* ... keep light mode simple/clean if verified, but focus on dark mode first as requested */
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-image: radial-gradient(circle at 50% 0%, #111122 0%, #000000 60%);
+  /* Subtle vignette */
+  min-height: 100vh;
+}
+
+/* Utilities */
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.gradient-text {
+  background: linear-gradient(180deg, #FFFFFF 0%, #AAAAAA 100%);
+  /* Metallic text */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shine {
+  0% {
+    left: -150%;
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+
+  100% {
+    left: 150%;
+    opacity: 0;
+  }
+}
+
+/* Premium Utilities */
+.glass-panel {
+  background: rgba(10, 10, 18, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.glass-input {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  color: #fff;
+}
+
+.glass-input:focus {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
+  outline: none;
+}
+
+.obsidian-card {
+  background: linear-gradient(145deg, #0A0A0F, #05050A);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
 }
